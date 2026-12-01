@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <title>Julkalender 2026</title>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.5/css/lightbox.css" integrity="sha512-DKdRaC0QGJ/kjx0U0TtJNCamKnN4l+wsMdION3GG0WVK6hIoJ1UPHRHeXNiGsXdrmq19JJxgIubb/Z7Og2qJww==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="assets/reveal.js/dist/reset.css"/>
+    <link rel="stylesheet" href="assets/reveal.js/dist/reveal.css"/>
+    <link rel="stylesheet" href="assets/reveal.js/dist/theme/christmas.css">
+    <link rel="stylesheet" href="assets/audioviz.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <style>
+      .image-slide img { max-width: 100%; max-height: 650px; width: auto; margin: 0; }
+      .lb-nav a.lb-prev, .lb-nav a.lb-next { opacity: 0.6; }
+      form.codeform input { font-size: 1.2em; padding: 0.3em; width: 90%; max-width: 22em; }
+      form.codeform button { font-size: 1.2em; padding: 0.3em 1em; margin-top: 0.5em; }
+      .img-missing { min-height: 200px; background: rgba(255,255,255,0.08); }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section data-tag="tomorrow">
+            <h2>Tyvärr</h2>
+            <p>Här visas ingenting, med avsikt</p>
+            <p>Man ska ju inte gå händelserna i förväg</p>
+            <p>Ni kanske har provat fel påse?</p>
+            <p>&nbsp;</p>
+            <p>(eller så har tekniknissen</p>
+            <p>strulat till det igen)</p>
+            <form class="codeform">
+              <input type="text" placeholder="Skriv dagens ord, t.ex. kanel-fjord-lampa" autocomplete="off" />
+              <br><button type="submit">Öppna luckan</button>
+            </form>
+        </section>
+        <!-- DAGARNA INJICERAS HÄR AV loader.mjs -->
+        <section><!-- intro som vertikal stack, som lokalt och 2024 -->
+        <section id="valkommen">
+  <h2>Välkommen</h2>
+  <p>Hej Farmor och Farfar!</p>
+  <p>Nu är det december igen,</p>
+  <p>och dags för årets julkalender</p>
+  <p>&nbsp;</p>
+  <p>Ni vet ju hur det fungerar:</p>
+  <p>← till vänster väntar första december</p>
+  <p>↓ längre ner finns de vanliga instruktionerna</p>
+  <p>om ni vill fräscha upp minnet</p>
+</section>
+<section>
+  <h2>Hur gör man?</h2>
+  <p>Som ni märkt har varje påse en QR-kod</p>
+  <p>Varje QR kod leder direkt till rätt dag</p>
+  <p>Det kommer stå något kul varje dag</p>
+</section>
+<section>
+  <h2>Ordningsfråga</h2>
+  <p>Ni kan titta i påsen först</p>
+  <p>Eller här först</p>
+  <p>Det spelar ingen roll</p>
+  <p>Men glöm inte att scanna</p>
+</section>
+<section>
+  <h2>Regler</h2>
+  <p>Man kan dock inte gå i förväg</p>
+  <p>Det vore ju fuskigt</p>
+  <p>Det är dessutom spärrat av Tomten</p>
+  <p>(men återbesöka tidigare dagar går bra)</p>
+</section>
+<section>
+  <h2>Sitta vid datorn istället?</h2>
+  <p>Det finns många sätt</p>
+  <p>Det går bra att skriva av adressen</p>
+  <p>Eller använda delningsfunktionen</p>
+  <p>Eller så ringer man och frågar</p>
+  <p>Tänk på att varje QR-kod leder till en specifik dag</p>
+  <p>(och dagarna innan)</p>
+</section>
+<section>
+  <h2>Tips</h2>
+  <p>På datorn kan man trycka "ESC"</p>
+  <p>för att se en karta över alla sidor</p>
+  <p>om man letar efter något man sett</p>
+</section>
+
+        </section>
+        <section data-tag="init">
+          <h2>Skriv dagens ord</h2>
+          <p>Om du sitter vid datorn kan du skriva de tre orden från påsen här:</p>
+          <form class="codeform">
+            <input type="text" placeholder="t.ex. kanel-fjord-lampa" autocomplete="off" />
+            <br><button type="submit">Öppna luckan</button>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.5/js/lightbox-plus-jquery.min.js" integrity="sha512-/IJVg2oav2TggiFftaMSPgttHNmgu/0RSGP64Nm7wqYwjkxj4hAHLRMJi3QNTa22f4pIkvTsCpB848HEilV6MA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="assets/reveal.js/dist/reveal.js"></script>
+    <script src="assets/reveal.js/plugin/tagteam/tagteam.js"></script>
+    <script src="assets/reveal.js/plugin/zoom/zoom.js"></script>
+    <script src="assets/reveal.js/plugin/fitheight/fitheight.js"></script>
+    <script src="assets/reveal.js/plugin/ledtrad/ledtrad.js"></script>
+    <script src="assets/audioviz.js"></script>
+    <script type="module" src="loader.mjs?v=1ea0b593"></script>
+  </body>
+</html>

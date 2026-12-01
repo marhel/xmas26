@@ -1,0 +1,78 @@
+.reveal .audioviz-dial {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: min(820px, 100%);
+  margin: 0 auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(75 38 46 / 74%) 0%, rgb(43 24 30 / 64%) 66%, transparent 70%);
+}
+
+.reveal .audioviz-dial canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reveal .audioviz-dial canvas[aria-disabled='false'] {
+  cursor: pointer;
+}
+
+.reveal .audioviz-toggle {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  width: 43%;
+  aspect-ratio: 1;
+  border: 3px solid #fff3da;
+  border-radius: 50%;
+  background: #ffe4ab;
+  color: #341a1f;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reveal .audioviz-toggle:active {
+  filter: brightness(1.18);
+}
+
+.reveal .audioviz-dial :focus-visible {
+  outline: 6px solid #fff;
+  outline-offset: 7px;
+}
+
+.reveal .audioviz-icon {
+  box-sizing: border-box;
+  width: 61px;
+  height: 72px;
+  margin-left: 9px;
+  border: solid transparent;
+  border-width: 36px 0 36px 61px;
+  border-left-color: currentColor;
+}
+
+.reveal .audioviz-toggle[data-playing] .audioviz-icon {
+  margin-left: 0;
+  border: solid currentColor;
+  border-width: 0 19px;
+  border-radius: 3px;
+}
+
+.reveal .audioviz-time {
+  font-size: 76px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.reveal .audioviz-hint {
+  margin: 20px 0 0;
+  font-size: 44px;
+}
