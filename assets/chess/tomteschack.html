@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tomteschack</title>
+  <link rel="stylesheet" href="game.css">
+  <script type="module" src="back.mjs"></script>
+</head>
+<body>
+  <main>
+    <a id="back" href="../../">← Till kalendern</a>
+    <h1>Tomteschack</h1>
+    <p>Greger utmanar Farfar på schack.</p>
+    <fieldset class="players">
+      <legend>Vem spelar?</legend>
+      <label><input type="radio" name="spelare" value="Farfar" checked> Farfar</label>
+      <label><input type="radio" name="spelare" value="Farmor"> Farmor</label>
+      <label><input type="radio" name="spelare" value="Okänd"> Okänd</label>
+    </fieldset>
+    <p id="score" hidden></p>
+    <p class="actions"><a class="start-link" id="play" href="index.html?mot=Greger&spelare=Farfar">Klå Greger</a></p>
+    <script type="module">
+      import { readScore, formatScore, scoreKey, legacyScoreKey } from './score.mjs';
+      const options = [...document.querySelectorAll('input[name="spelare"]')];
+      const saved = localStorage.getItem('chess-spelare');
+      const selected = options.find(option => option.value === saved) ?? options[0];
+      const play = document.querySelector('#play');
+      const el = document.querySelector('#score');
+      const showPlayer = name => {
+        play.href = `index.html?mot=Greger&spelare=${encodeURIComponent(name)}`;
+        const score = readScore(localStorage, scoreKey('Greger', name), legacyScoreKey('Greger'));
+        const total = score.w + score.b + score.d;
+        el.hidden = total === 0;
+        el.textContent = total > 0 ? `Ställning: ${formatScore(score, name, 'Greger')}` : '';
+      };
+      selected.checked = true;
+      showPlayer(selected.value);
+      for (const option of options) {
+        option.addEventListener('change', () => {
+          localStorage.setItem('chess-spelare', option.value);
+          showPlayer(option.value);
+        });
+      }
+    </script>
+  </main>
+</body>
+</html>

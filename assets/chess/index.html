@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schack</title>
+  <link rel="stylesheet" href="game.css">
+  <script type="module" src="game.mjs"></script>
+</head>
+<body>
+  <main>
+    <a id="back" href="../../">← Till kalendern</a>
+    <h1 id="title">Schack</h1>
+    <p id="intro">Du spelar vit. Tryck på en pjäs och sedan på rutan dit du vill flytta.</p>
+    <p id="status" role="status">Laddar schacket …</p>
+    <p id="score" hidden></p>
+    <div class="board-wrap">
+      <div id="board" aria-label="Schackbräde" role="group"></div>
+      <p id="overlay" hidden aria-hidden="true"></p>
+    </div>
+    <fieldset id="promotion" hidden>
+      <legend>Välj pjäs för bonden</legend>
+      <button type="button" value="q">Dam</button>
+      <button type="button" value="r">Torn</button>
+      <button type="button" value="b">Löpare</button>
+      <button type="button" value="n">Springare</button>
+    </fieldset>
+    <aside class="opponent-panel" aria-label="Motspelaren">
+      <label id="confidence-label" for="confidence">Kaxighetsmätaren</label>
+      <span id="confidence-number" aria-hidden="true">–</span>
+      <meter id="confidence" min="0" max="100" value="0" aria-describedby="confidence-help" hidden></meter>
+      <span id="confidence-help" class="visually-hidden">Uppskattad vinstchans för motspelaren.</span>
+      <p class="speech"><strong id="speaker"></strong> <span id="speech" aria-live="polite" aria-atomic="true"></span></p>
+    </aside>
+    <div class="actions">
+      <button type="button" id="restart" disabled>Nytt parti</button>
+      <button type="button" id="undo" disabled>Ångra</button>
+      <button type="button" id="retry" hidden>Försök igen</button>
+    </div>
+  </main>
+</body>
+</html>
