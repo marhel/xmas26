@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="sv" class="christmas-polka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schackpussel</title>
+  <link rel="stylesheet" href="game.css">
+  <script type="module" src="schackpussel.mjs"></script>
+</head>
+<body>
+  <main>
+    <section id="list" hidden>
+      <h1>Schackpussel</h1>
+      <p>Vit drar i alla pussel. Tryck på ett pussel för att börja.</p>
+      <div id="categories"></div>
+    </section>
+    <section id="puzzle" hidden>
+      <a id="to-list" href="?">← Alla pussel</a>
+      <h1 id="puzzle-title"></h1>
+      <p id="task"></p>
+      <p id="status" role="status">Ditt drag!</p>
+      <div class="board-wrap">
+        <div id="board" aria-label="Schackbräde" role="group"></div>
+      </div>
+      <p>Dragen: <span id="moves"></span></p>
+      <div id="solved" hidden>
+        <p id="motif" hidden></p>
+        <p><a id="lichess">Se pusslet på lichess</a></p>
+      </div>
+      <div class="actions">
+        <button type="button" id="hint">Ledtråd</button>
+        <button type="button" id="sound" aria-pressed="true"><span id="sound-icon" aria-hidden="true">🔊</span> Ljud</button>
+        <button type="button" id="pieces" aria-pressed="true">Julpjäser</button>
+        <a id="next" class="start-link" hidden>Nästa pussel</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

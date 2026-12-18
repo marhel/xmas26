@@ -1,0 +1,34 @@
+:is(.reveal-viewport, .christmas-polka) {
+  /* Mörk julröd bas med svag vignett (djup). Själva polkan ligger i
+     ::before/::after med masker, så bara prickarna tonas – inte bakgrunden */
+  background-color: #7a1414;
+  background-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+:is(.reveal-viewport, .christmas-polka)::before,
+:is(.reveal-viewport, .christmas-polka)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, var(--polka-color) 9px, transparent 10px),
+    radial-gradient(circle, var(--polka-color) 9px, transparent 10px);
+  background-size: 64px 64px;
+  background-position: 0 0, 32px 32px;
+}
+
+/* djupröda prickar i mitten – där texten står (vit text: ~8:1) */
+:is(.reveal-viewport, .christmas-polka)::after {
+  --polka-color: #9e1919;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 85%);
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 85%);
+}
+
+/* prickarna bleknar mot mjukt rosa längst ut i kanten */
+:is(.reveal-viewport, .christmas-polka)::before {
+  --polka-color: #cf9d9d;
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 55%, #000 85%);
+  mask-image: radial-gradient(ellipse at center, transparent 55%, #000 85%);
+}
